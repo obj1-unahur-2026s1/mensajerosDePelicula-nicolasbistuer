@@ -1,0 +1,25 @@
+import mensajeros.*
+import destinos.*
+import paquetes.*
+import vehiculos.*
+
+describe "Test de Roberto" {
+  test "Que roberto (90kg) puede llevar un paquete que está pago en un camión que tiene un acoplado." {
+    roberto.cambiarVehiculo(camion)
+    paquete.registrarPago()
+    paquete.cambiarDestino(brooklyn)
+    camion.acoplados(1)
+    assert.that(paquete.puedeSerEntregado(roberto)) 
+
+  }
+}
+
+describe "Test de Neo" {
+  test "Que neo con crédito no puede llevar un paquete que no está pago a la matrix." {
+    neo.cargarCredito()
+    paquete.cambiarDestino(laMatrix)
+    paquete.rechazarPago()
+    assert.that(!paquete.puedeSerEntregado(neo))//el ! es para negar el resultado, porque esperamos que no pueda ser entregado 
+
+  }
+}
